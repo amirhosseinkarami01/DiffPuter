@@ -490,7 +490,7 @@ def fit_intercepts(X, coeffs, p, self_mask=False):
         for j in range(d_na):
             def f(x):
                 return torch.sigmoid(X.mv(coeffs[:, j]) + x).mean().item() - p
-            left,right = -500, 500
+            left,right = -800, 800
             intercepts[j] = optimize.bisect(f, left, right)
     return intercepts
 
